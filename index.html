@@ -16,7 +16,7 @@
             color: #1e293b;
         }
         .page-wrapper {
-            max-width: 1280px;
+            max-width: 1340px;
             margin: 0 auto;
         }
         .header-card {
@@ -36,21 +36,120 @@
             font-size: 14px;
             color: #475569;
         }
+
+        .section-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #475569;
+            margin-bottom: 8px;
+        }
+
+        /* أزرار المصانع التفاعلية */
         .sites-bar {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
-        .site-tag {
+        .site-btn {
             background: #ffffff;
-            border: 1px solid #cbd5e1;
+            border: 2px solid #cbd5e1;
             color: #1e293b;
-            padding: 6px 14px;
-            border-radius: 20px;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+        .site-btn:hover {
+            border-color: #2563eb;
+            color: #2563eb;
+        }
+        .site-btn.active {
+            background: #2563eb;
+            color: #ffffff;
+            border-color: #2563eb;
+            box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+        }
+
+        /* بطاقة بيانات المصنع المختار */
+        .site-info-panel {
+            background: #ffffff;
+            border-right: 5px solid #2563eb;
+            padding: 16px 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+            margin-bottom: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+        }
+        .site-info-panel.no-routes {
+            border-right-color: #d97706;
+        }
+        .site-info-panel h3 {
+            margin: 0 0 6px;
+            font-size: 18px;
+            color: #0f172a;
+        }
+        .site-info-panel p {
+            margin: 0;
+            font-size: 14px;
+            color: #334155;
+            line-height: 1.6;
+        }
+        .badge-status {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .status-active {
+            background: #dcfce7;
+            color: #166534;
+        }
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        .site-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .btn-zoom {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+            padding: 8px 14px;
+            border-radius: 8px;
             font-size: 13px;
             font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
         }
+        .btn-zoom:hover {
+            background: #dbeafe;
+        }
+        .btn-reset {
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* أزرار التبديل بين الخرائط الثلاث */
         .map-tabs {
             display: flex;
             flex-wrap: wrap;
@@ -61,7 +160,7 @@
             background: #ffffff;
             color: #0f172a;
             border: 2px solid #cbd5e1;
-            padding: 10px 18px;
+            padding: 10px 16px;
             border-radius: 10px;
             cursor: pointer;
             font-size: 14px;
@@ -77,6 +176,7 @@
             color: #ffffff;
             border-color: #0f172a;
         }
+
         .map-card {
             background: #ffffff;
             padding: 14px;
@@ -93,7 +193,7 @@
         }
         .map-toolbar span {
             font-size: 14px;
-            font-weight: 600;
+            font-weight: 700;
             color: #334155;
         }
         .btn-fullscreen {
@@ -112,7 +212,7 @@
         .iframe-box {
             position: relative;
             width: 100%;
-            height: 620px;
+            height: 600px;
             border-radius: 10px;
             overflow: hidden;
             border: 1px solid #e2e8f0;
@@ -123,19 +223,20 @@
             border: 0;
             display: block;
         }
-        .dual-grid {
+
+        .triple-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
         }
-        .dual-grid .iframe-box {
-            height: 520px;
+        .triple-grid .iframe-box {
+            height: 500px;
         }
         .hidden {
-            display: none;
+            display: none !important;
         }
-        @media (max-width: 900px) {
-            .dual-grid {
+        @media (max-width: 1024px) {
+            .triple-grid {
                 grid-template-columns: 1fr;
             }
             .iframe-box {
@@ -149,78 +250,217 @@
     <div class="page-wrapper">
         <div class="header-card">
             <h1>الخريطة التفاعلية للمواقع والمنشآت</h1>
-            <p>متابعة المواقع الستة ومسارات الطوارئ والخدمات القريبة — إعداد: إبراهيم رمضان أحمد عبدالعال</p>
+            <p>متابعة المواقع الستة ومسارات أقسام الشرطة والحماية المدنية وأقرب المستشفيات — إعداد: إبراهيم رمضان أحمد عبدالعال</p>
         </div>
 
+        <div class="section-label">اختر الموقع لعرض حالته الحالية على الخريطة:</div>
         <div class="sites-bar">
-            <span class="site-tag">جهينة</span>
-            <span class="site-tag">الدولية</span>
-            <span class="site-tag">المصرية</span>
-            <span class="site-tag">ايجى فود</span>
-            <span class="site-tag">المروة</span>
-            <span class="site-tag">المخزن الجديد</span>
+            <button type="button" class="site-btn" onclick="selectSite('international', this)">الدولية</button>
+            <button type="button" class="site-btn" onclick="selectSite('juhayna', this)">جهينة</button>
+            <button type="button" class="site-btn" onclick="selectSite('egyptian', this)">المصرية</button>
+            <button type="button" class="site-btn" onclick="selectSite('egyfood', this)">ايجى فود</button>
+            <button type="button" class="site-btn" onclick="selectSite('marwa', this)">المروة</button>
+            <button type="button" class="site-btn" onclick="selectSite('warehouse', this)">المخزن الجديد</button>
         </div>
 
+        <div class="site-info-panel hidden" id="siteInfoPanel">
+            <div>
+                <h3 id="siteTitle">اسم الموقع</h3>
+                <p id="siteDesc">تفاصيل الموقع</p>
+                <span class="badge-status" id="siteBadge"></span>
+            </div>
+            <div class="site-actions">
+                <button type="button" class="btn-zoom" onclick="zoomToSelectedSite()">تركيز العرض على موقع المصنع</button>
+                <button type="button" class="btn-reset" onclick="resetSiteSelection()">إلغاء التحديد</button>
+            </div>
+        </div>
+
+        <div class="section-label">اختر الخريطة أو طريقة العرض:</div>
         <div class="map-tabs">
-            <button class="tab-btn active" id="btn-map1" onclick="showView('map1')">1. خريطة مسارات أقرب المستشفيات</button>
-            <button class="tab-btn" id="btn-map2" onclick="showView('map2')">2. خريطة مسارات الأقسام والخدمات</button>
-            <button class="tab-btn" id="btn-both" onclick="showView('both')">عرض الخريطتين معًا جنبًا إلى جنب</button>
+            <button class="tab-btn active" id="btn-map1" onclick="showView('map1')">1. مسارات أقسام الشرطة</button>
+            <button class="tab-btn" id="btn-map2" onclick="showView('map2')">2. مسار الحماية المدنية</button>
+            <button class="tab-btn" id="btn-map3" onclick="showView('map3')">3. مسارات أقرب المستشفيات</button>
+            <button class="tab-btn" id="btn-all" onclick="showView('all')">عرض الخرائط الثلاث معًا</button>
         </div>
 
-        <!-- الخريطة الأولى: المستشفيات -->
         <div class="map-card" id="card-map1">
             <div class="map-toolbar">
-                <span>خريطة مسارات أقرب مستشفيات من مصانع الدولية</span>
+                <span>1. خريطة مسارات أقسام الشرطة</span>
                 <button class="btn-fullscreen" type="button" onclick="toggleFullscreen('box-map1')">ملء الشاشة</button>
             </div>
             <div class="iframe-box" id="box-map1">
-                <iframe src="https://www.google.com/maps/d/embed?mid=1KskEb1UGgOko-o-sfxJKH7_Yx-BC-Lo&ehbc=2E312F" width="640" height="480" allowfullscreen loading="lazy"></iframe>
+                <iframe id="frame-map1" src="https://www.google.com/maps/d/embed?mid=1JMHlsEoIQGgVDSe5ysaY3rVUzBQ_wvA&ehbc=2E312F" width="640" height="480" allowfullscreen loading="lazy"></iframe>
             </div>
         </div>
 
-        <!-- الخريطة الثانية: الأقسام -->
         <div class="map-card hidden" id="card-map2">
             <div class="map-toolbar">
-                <span>خريطة مسارات أقسام الدولية والحيوية المعنية</span>
+                <span>2. مسار خريطة الحماية المدنية</span>
                 <button class="btn-fullscreen" type="button" onclick="toggleFullscreen('box-map2')">ملء الشاشة</button>
             </div>
             <div class="iframe-box" id="box-map2">
-                <iframe src="https://www.google.com/maps/d/embed?mid=1JMHlsEoIQGgVDSe5ysaY3rVUzBQ_wvA&ehbc=2E312F" width="640" height="480" allowfullscreen loading="lazy"></iframe>
+                <iframe id="frame-map2" src="https://www.google.com/maps/d/embed?mid=1ZWDB6hMUqQpea68eAqSmkDBsoBlu_K0&ehbc=2E312F" width="640" height="480" allowfullscreen loading="lazy"></iframe>
             </div>
         </div>
 
-        <!-- عرض الخريطتين معًا -->
-        <div class="dual-grid hidden" id="card-both">
+        <div class="map-card hidden" id="card-map3">
+            <div class="map-toolbar">
+                <span>3. خريطة مسارات أقرب المستشفيات</span>
+                <button class="btn-fullscreen" type="button" onclick="toggleFullscreen('box-map3')">ملء الشاشة</button>
+            </div>
+            <div class="iframe-box" id="box-map3">
+                <iframe id="frame-map3" src="https://www.google.com/maps/d/embed?mid=1KskEb1UGgOko-o-sfxJKH7_Yx-BC-Lo&ehbc=2E312F" width="640" height="480" allowfullscreen loading="lazy"></iframe>
+            </div>
+        </div>
+
+        <div class="triple-grid hidden" id="card-all">
             <div class="map-card">
                 <div class="map-toolbar">
-                    <span>خريطة مسارات المستشفيات</span>
-                    <button class="btn-fullscreen" type="button" onclick="toggleFullscreen('box-both1')">ملء الشاشة</button>
+                    <span>1. أقسام الشرطة</span>
+                    <button class="btn-fullscreen" type="button" onclick="toggleFullscreen('box-all1')">ملء الشاشة</button>
                 </div>
-                <div class="iframe-box" id="box-both1">
-                    <iframe src="https://www.google.com/maps/d/embed?mid=1KskEb1UGgOko-o-sfxJKH7_Yx-BC-Lo&ehbc=2E312F" width="640" height="480" allowfullscreen loading="lazy"></iframe>
+                <div class="iframe-box" id="box-all1">
+                    <iframe id="frame-all1" src="https://www.google.com/maps/d/embed?mid=1JMHlsEoIQGgVDSe5ysaY3rVUzBQ_wvA&ehbc=2E312F" width="640" height="480" allowfullscreen loading="lazy"></iframe>
                 </div>
             </div>
             <div class="map-card">
                 <div class="map-toolbar">
-                    <span>خريطة مسارات الأقسام</span>
-                    <button class="btn-fullscreen" type="button" onclick="toggleFullscreen('box-both2')">ملء الشاشة</button>
+                    <span>2. الحماية المدنية</span>
+                    <button class="btn-fullscreen" type="button" onclick="toggleFullscreen('box-all2')">ملء الشاشة</button>
                 </div>
-                <div class="iframe-box" id="box-both2">
-                    <iframe src="https://www.google.com/maps/d/embed?mid=1JMHlsEoIQGgVDSe5ysaY3rVUzBQ_wvA&ehbc=2E312F" width="640" height="480" allowfullscreen loading="lazy"></iframe>
+                <div class="iframe-box" id="box-all2">
+                    <iframe id="frame-all2" src="https://www.google.com/maps/d/embed?mid=1ZWDB6hMUqQpea68eAqSmkDBsoBlu_K0&ehbc=2E312F" width="640" height="480" allowfullscreen loading="lazy"></iframe>
+                </div>
+            </div>
+            <div class="map-card">
+                <div class="map-toolbar">
+                    <span>3. أقرب المستشفيات</span>
+                    <button class="btn-fullscreen" type="button" onclick="toggleFullscreen('box-all3')">ملء الشاشة</button>
+                </div>
+                <div class="iframe-box" id="box-all3">
+                    <iframe id="frame-all3" src="https://www.google.com/maps/d/embed?mid=1KskEb1UGgOko-o-sfxJKH7_Yx-BC-Lo&ehbc=2E312F" width="640" height="480" allowfullscreen loading="lazy"></iframe>
                 </div>
             </div>
         </div>
     </div>
 
     <script>
-        function showView(view) {
-            document.getElementById('card-map1').classList.add('hidden');
-            document.getElementById('card-map2').classList.add('hidden');
-            document.getElementById('card-both').classList.add('hidden');
+        const MAP_MIDS = {
+            map1: "1JMHlsEoIQGgVDSe5ysaY3rVUzBQ_wvA",
+            map2: "1ZWDB6hMUqQpea68eAqSmkDBsoBlu_K0",
+            map3: "1KskEb1UGgOko-o-sfxJKH7_Yx-BC-Lo"
+        };
 
-            document.getElementById('btn-map1').classList.remove('active');
-            document.getElementById('btn-map2').classList.remove('active');
-            document.getElementById('btn-both').classList.remove('active');
+        const SITES_DATA = {
+            international: {
+                title: "الشركة الدولية للصناعات الغذائية (الدولية)",
+                desc: "هذا هو الموقع المضافة له المسارات والخرائط الثلاث الحالية على Google My Maps.",
+                badgeText: "المسارات مضافة على الخريطة",
+                hasRoutes: true,
+                ll: "29.9195,30.8811",
+                z: "16"
+            },
+            juhayna: {
+                title: "مصنع جهينة (Juhayna)",
+                desc: "لم تتم إضافة خرائط أو مسارات مخصصة لمصنع جهينة بعد؛ الخريطة المعروضة هي خرائط الدولية المحيطة.",
+                badgeText: "لا توجد مسارات مضافة لهذا المصنع بعد",
+                hasRoutes: false,
+                ll: "29.9325,30.8920",
+                z: "15"
+            },
+            egyptian: {
+                title: "مصنع المصرية (Egyptian)",
+                desc: "لم تتم إضافة خرائط أو مسارات مخصصة لمصنع المصرية بعد؛ الخريطة المعروضة هي خرائط الدولية المحيطة.",
+                badgeText: "لا توجد مسارات مضافة لهذا المصنع بعد",
+                hasRoutes: false,
+                ll: "29.9180,30.8835",
+                z: "16"
+            },
+            egyfood: {
+                title: "مصنع إيجى فود (Egy Food)",
+                desc: "لم تتم إضافة خرائط أو مسارات مخصصة لمصنع إيجى فود بعد؛ الخريطة المعروضة هي خرائط الدولية المحيطة.",
+                badgeText: "لا توجد مسارات مضافة لهذا المصنع بعد",
+                hasRoutes: false,
+                ll: "29.9230,30.8860",
+                z: "15"
+            },
+            marwa: {
+                title: "مصنع المروة (Al Marwa)",
+                desc: "لم تتم إضافة خرائط أو مسارات مخصصة لمصنع المروة بعد؛ الخريطة المعروضة هي خرائط الدولية المحيطة.",
+                badgeText: "لا توجد مسارات مضافة لهذا المصنع بعد",
+                hasRoutes: false,
+                ll: "29.9260,30.8890",
+                z: "15"
+            },
+            warehouse: {
+                title: "المخزن الجديد (New Warehouse)",
+                desc: "لم تتم إضافة خرائط أو مسارات مخصصة للمخزن الجديد بعد؛ الخريطة المعروضة هي خرائط الدولية المحيطة.",
+                badgeText: "لا توجد مسارات مضافة لهذا المصنع بعد",
+                hasRoutes: false,
+                ll: "29.9290,30.8950",
+                z: "15"
+            }
+        };
+
+        let currentSelectedSite = null;
+
+        function selectSite(siteKey, btnElement) {
+            currentSelectedSite = siteKey;
+            const info = SITES_DATA[siteKey];
+            const panel = document.getElementById('siteInfoPanel');
+            const badge = document.getElementById('siteBadge');
+
+            document.querySelectorAll('.site-btn').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            document.getElementById('siteTitle').textContent = info.title;
+            document.getElementById('siteDesc').textContent = info.desc;
+            badge.textContent = info.badgeText;
+
+            if (info.hasRoutes) {
+                panel.classList.remove('no-routes');
+                badge.className = 'badge-status status-active';
+            } else {
+                panel.classList.add('no-routes');
+                badge.className = 'badge-status status-pending';
+            }
+
+            panel.classList.remove('hidden');
+        }
+
+        function zoomToSelectedSite() {
+            if (!currentSelectedSite) return;
+            const info = SITES_DATA[currentSelectedSite];
+            const query = `&ll=${info.ll}&z=${info.z}`;
+
+            document.getElementById('frame-map1').src = `https://www.google.com/maps/d/embed?mid=${MAP_MIDS.map1}&ehbc=2E312F${query}`;
+            document.getElementById('frame-map2').src = `https://www.google.com/maps/d/embed?mid=${MAP_MIDS.map2}&ehbc=2E312F${query}`;
+            document.getElementById('frame-map3').src = `https://www.google.com/maps/d/embed?mid=${MAP_MIDS.map3}&ehbc=2E312F${query}`;
+
+            document.getElementById('frame-all1').src = `https://www.google.com/maps/d/embed?mid=${MAP_MIDS.map1}&ehbc=2E312F${query}`;
+            document.getElementById('frame-all2').src = `https://www.google.com/maps/d/embed?mid=${MAP_MIDS.map2}&ehbc=2E312F${query}`;
+            document.getElementById('frame-all3').src = `https://www.google.com/maps/d/embed?mid=${MAP_MIDS.map3}&ehbc=2E312F${query}`;
+        }
+
+        function resetSiteSelection() {
+            currentSelectedSite = null;
+            document.querySelectorAll('.site-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('siteInfoPanel').classList.add('hidden');
+
+            document.getElementById('frame-map1').src = `https://www.google.com/maps/d/embed?mid=${MAP_MIDS.map1}&ehbc=2E312F`;
+            document.getElementById('frame-map2').src = `https://www.google.com/maps/d/embed?mid=${MAP_MIDS.map2}&ehbc=2E312F`;
+            document.getElementById('frame-map3').src = `https://www.google.com/maps/d/embed?mid=${MAP_MIDS.map3}&ehbc=2E312F`;
+
+            document.getElementById('frame-all1').src = `https://www.google.com/maps/d/embed?mid=${MAP_MIDS.map1}&ehbc=2E312F`;
+            document.getElementById('frame-all2').src = `https://www.google.com/maps/d/embed?mid=${MAP_MIDS.map2}&ehbc=2E312F`;
+            document.getElementById('frame-all3').src = `https://www.google.com/maps/d/embed?mid=${MAP_MIDS.map3}&ehbc=2E312F`;
+        }
+
+        function showView(view) {
+            ['map1', 'map2', 'map3', 'all'].forEach(v => {
+                document.getElementById('card-' + v).classList.add('hidden');
+                document.getElementById('btn-' + v).classList.remove('active');
+            });
 
             document.getElementById('card-' + view).classList.remove('hidden');
             document.getElementById('btn-' + view).classList.add('active');
